@@ -39,7 +39,3 @@ Replace the bracketed text and example URL, add links to your real projects and 
 ---
 
 Made with care by **[Your Name]**.
-=======
-# My-Personal-Page
-Yep, here goes nothing. I'ma make my personal page.
->>>>>>> 82698202f68918ffd85c4bd86a566adab0d8afc2
