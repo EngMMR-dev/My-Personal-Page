@@ -1,0 +1,28 @@
+<article class="research-experience">
+  <div class="research-content">
+    <header>
+      <p class="small-label">{{ item().label }}</p>
+      <h3>{{ item().title }}</h3>
+    </header>
+    <div class="research-text">
+      <p class="body-text">{{ item().description }}</p>
+      <section class="research-lessons">
+        <h4>{{ copy.heading }}</h4>
+        <p class="body-text">{{ copy.lessons }}</p>
+        <p class="body-text">{{ copy.communication }}</p>
+      </section>
+    </div>
+    <div class="research-media">
+      <app-photo-gallery [photos]="photos()" [portrait]="true" [closeLabel]="controls.close"
+        [previousLabel]="controls.previous" [nextLabel]="controls.next"></app-photo-gallery>
+      <figure class="research-video">
+        <div class="research-video-frame">
+          <video controls playsinline preload="none" poster="media/bioreactor-poster.jpg"
+            [attr.aria-label]="copy.video" src="media/bioreactor.mp4"></video>
+        </div>
+        <figcaption>{{ copy.video }}</figcaption>
+      </figure>
+    </div>
+    <app-experience-period experienceId="research"></app-experience-period>
+  </div>
+</article>

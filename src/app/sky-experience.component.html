@@ -1,0 +1,49 @@
+<article class="sky-experience">
+  <figure *ngIf="photos()[0] as banner" class="sky-banner-figure">
+    <img class="sky-banner" [src]="banner.src" [alt]="banner.caption">
+    <figcaption>{{ banner.caption }}</figcaption>
+  </figure>
+  <div class="sky-content">
+    <header>
+      <p class="small-label">{{ item().label }}</p>
+      <h3>{{ item().title }}</h3>
+    </header>
+    <div class="sky-story">
+      <div class="sky-narrative">
+        <p class="body-text sky-intro">{{ item().description }}</p>
+        <div class="sky-timeline-area">
+        <ol class="sky-timeline" [attr.aria-label]="timelineLabel">
+          <li *ngFor="let stage of stages">
+            <div class="sky-stage-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                @switch (stage.kind) {
+                  @case ('leadership') {
+                    <circle cx="12" cy="8" r="3"/><path d="M6 19v-1a6 6 0 0 1 12 0v1M5 9a2.5 2.5 0 0 0 0 5m14-5a2.5 2.5 0 0 1 0 5"/>
+                  }
+                  @case ('coordination') {
+                    <rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4H6v4m6-4h6v4"/>
+                  }
+                  @case ('engineering') {
+                    <circle cx="12" cy="12" r="4"/><path d="m10 3 .7 2.4a7 7 0 0 1 2.6 0L14 3l3 1.7-.7 2.4a8 8 0 0 1 1.8 1.8l2.4-.7L22 12l-2.4.7a7 7 0 0 1 0 2.6l2.4.7-1.7 3-2.4-.7a8 8 0 0 1-1.8 1.8l.7 2.4L13 24l-.7-2.4a7 7 0 0 1-2.6 0L9 24l-3-1.7.7-2.4a8 8 0 0 1-1.8-1.8l-2.4.7L1 15l2.4-.7a7 7 0 0 1 0-2.6L1 11l1.7-3 2.4.7a8 8 0 0 1 1.8-1.8L6.2 4.5Z" transform="translate(2 1) scale(.83)"/>
+                  }
+                }
+              </svg>
+            </div>
+            <div class="sky-stage">
+              <div class="sky-stage-meta">
+                <span class="sky-year">{{ stage.year }}<ng-container *ngIf="stage.end"> – {{ stage.end }}</ng-container></span>
+                <span class="sky-focus">{{ stage.focus }}</span>
+              </div>
+              <h4>{{ stage.role }}</h4>
+              <p class="body-text">{{ stage.text }}</p>
+            </div>
+          </li>
+        </ol>
+        </div>
+      </div>
+      <app-photo-gallery [photos]="galleryPhotos()" [portrait]="true" [closeLabel]="controls.close"
+        [previousLabel]="controls.previous" [nextLabel]="controls.next"></app-photo-gallery>
+    </div>
+    <app-experience-period experienceId="drones"></app-experience-period>
+  </div>
+</article>

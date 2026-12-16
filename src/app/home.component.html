@@ -1,0 +1,116 @@
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>Matheus<br>Marcondes Ramos</h1>
+        <p class="role">{{ copy.role }}</p><p class="intro">{{ copy.intro }}</p>
+        <div class="hero-actions">
+          <a class="button primary" [href]="navigation.homeLink('projetos')">{{ copy.explore }} <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" [href]="navigation.homeLink('contato')">{{ copy.contact }}</a>
+          <button class="button secondary" type="button" (click)="printResume()">{{ copy.resume }}</button>
+        </div>
+        <p class="location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>{{ copy.location }}</p>
+      </div>
+      <img class="profile-photo" src="profile.png" alt="Matheus Marcondes Ramos" width="1024" height="768">
+    </div>
+  </section>
+  <section id="sobre" class="section">
+    <div class="wrap about-grid">
+      <div><h2>{{ copy.aboutTitle }}</h2></div>
+      <p class="about-text">{{ copy.about }}</p>
+    </div>
+  </section>
+  <section id="experiencia" class="section alternate">
+    <div class="wrap">
+      <h2>{{ copy.expTitle }}</h2>
+      <div class="experience-list">
+        <ng-container *ngFor="let item of copy.experience; let i = index">
+          @switch (item.id) {
+            @case ('basf') {
+              <app-basf-experience [item]="item" [photos]="photos()[i]"></app-basf-experience>
+            }
+            @case ('research') {
+              <app-research-experience [item]="item" [photos]="photos()[i]"></app-research-experience>
+            }
+            @case ('drones') {
+              <app-sky-experience [item]="item" [photos]="photos()[i]"></app-sky-experience>
+            }
+            @case ('oxiteno') {
+              <article class="oxiteno-experience">
+                <div class="oxiteno-text">
+                  <h3>{{ item.title }}</h3>
+                  <p class="body-text">{{ item.description }}</p>
+                    <app-chemical-plant-graphic></app-chemical-plant-graphic>
+                </div>
+                <app-photo-gallery [photos]="photos()[i]" [portrait]="true" [showCaptions]="false"
+                  [closeLabel]="galleryLabels.close" [previousLabel]="galleryLabels.previous"
+                  [nextLabel]="galleryLabels.next"></app-photo-gallery>
+              </article>
+            }
+            @default {
+              <article class="experience">
+                <div><p class="small-label">{{ item.label }}</p><h3>{{ item.title }}</h3></div>
+                <div><p class="body-text">{{ item.description }}</p></div>
+                <app-photo-gallery [photos]="photos()[i]" [closeLabel]="galleryLabels.close"
+                  [previousLabel]="galleryLabels.previous" [nextLabel]="galleryLabels.next"></app-photo-gallery>
+                <app-experience-period [experienceId]="item.id"></app-experience-period>
+              </article>
+            }
+          }
+        </ng-container>
+      </div>
+    </div>
+  </section>
+  <section id="projetos" class="section">
+    <div class="wrap">
+      <h2>{{ copy.projectTitle }}</h2>
+      <div class="project-grid">
+        <article class="project-card" *ngFor="let item of copy.projects">
+          <p class="small-label">{{ item.label }}</p><h3>{{ item.title }}</h3>
+          <p class="body-text">{{ item.description }}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="conhecimentos" class="section alternate">
+    <div class="wrap">
+      <h2>{{ overview.heading }}</h2>
+      <p class="body-text overview-intro">{{ overview.intro }}</p>
+      <div class="skills-grid">
+        <article class="skill" *ngFor="let skill of copy.skills"><h3>{{ skill.title }}</h3><p class="body-text">{{ skill.description }}</p></article>
+      </div>
+      <a class="button primary skills-link" href="#/habilidades">{{ overview.link }} <span aria-hidden="true">↗</span></a>
+      <div class="education-block">
+        <h3>{{ overview.educationHeading }}</h3>
+        <div class="education-grid">
+          <article><h3>{{ copy.education }}</h3><p>{{ copy.educationDetail }}</p></article>
+          <article><h3>{{ copy.technical }}</h3><p>{{ copy.technicalDetail }}</p></article>
+          <article><h3>{{ copy.languages }}</h3><p>{{ copy.languagesDetail }}</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="contato" class="section">
+    <div class="wrap contact-box">
+      <div><h2>{{ copy.contactTitle }}</h2><p class="body-text">{{ copy.contactText }}</p></div>
+      <div class="contact-links">
+        <a class="button primary" href="mailto:matheus290602@gmail.com">E-mail ↗</a>
+        <a class="button secondary" href="https://www.linkedin.com/in/matheusmramos/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+<section class="print-resume">
+  <h1>Matheus Marcondes Ramos</h1><p>{{ copy.role }}</p>
+  <p>{{ copy.location }} · matheus290602@gmail.com</p><p>linkedin.com/in/matheusmramos</p>
+  <h2>{{ copy.aboutTitle }}</h2><p>{{ copy.about }}</p>
+  <h2>{{ copy.expTitle }}</h2>
+  <article *ngFor="let item of copy.experience">
+    <h3>{{ item.title }}</h3><p>{{ item.description }}</p>
+    <app-experience-period *ngIf="item.id !== 'oxiteno'" [experienceId]="item.id"></app-experience-period>
+  </article>
+  <h2>{{ overview.heading }}</h2>
+  <p>{{ copy.education }} · {{ copy.educationDetail }}</p><p>{{ copy.technical }} · {{ copy.technicalDetail }}</p>
+  <p>{{ copy.languages }} · {{ copy.languagesDetail }}</p>
+  <p *ngFor="let skill of copy.skills"><strong>{{ skill.title }}</strong> · {{ skill.description }}</p>
+</section>

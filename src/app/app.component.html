@@ -1,0 +1,36 @@
+<header class="site-header">
+  <div class="header-inner wrap">
+    <a class="brand" [href]="navigation.homeLink('inicio')" aria-label="Matheus Ramos">
+      <span>Matheus <strong>Ramos</strong></span>
+    </a>
+    <nav class="navigation" [attr.aria-label]="language === 'pt' ? 'Navegação principal' : language === 'es' ? 'Navegación principal' : 'Main navigation'">
+      <a *ngFor="let section of sections; let i = index" [href]="navigation.homeLink(section)">{{ copy.nav[i] }}</a>
+    </nav>
+    <div class="language" aria-label="Language">
+      <button *ngFor="let option of languages" type="button" (click)="setLanguage(option.code)"
+        [class.active]="language === option.code" [attr.aria-pressed]="language === option.code"
+        [attr.aria-label]="option.name" [attr.lang]="option.locale">{{ option.code.toUpperCase() }}</button>
+    </div>
+  </div>
+</header>
+
+<app-home *ngIf="navigation.page() === 'home'"></app-home>
+<app-skills *ngIf="navigation.page() === 'skills'"></app-skills>
+<footer><div class="wrap footer-inner"><span>© {{ 2026 }} Matheus Marcondes Ramos</span><span>{{ copy.footer }}</span></div></footer>
+<dialog #languageDialog class="language-dialog" aria-labelledby="language-title" aria-describedby="language-description">
+  <div class="dialog-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18Z"/>
+    </svg>
+  </div>
+  <h2 id="language-title">Choose your language</h2>
+  <p id="language-description" class="dialog-description">
+    <span lang="pt-BR">Selecione seu idioma</span> · <span lang="es">Elige tu idioma</span>
+  </p>
+  <div class="dialog-options">
+    <button *ngFor="let option of languages" type="button" (click)="setLanguage(option.code)" [attr.lang]="option.locale">
+      <span class="option-code">{{ option.code.toUpperCase() }}</span>
+      <span>{{ option.name }}</span><span class="option-arrow" aria-hidden="true">→</span>
+    </button>
+  </div>
+</dialog>

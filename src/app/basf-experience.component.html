@@ -1,0 +1,21 @@
+<article class="basf-experience">
+  <figure *ngIf="photos()[0] as banner" class="basf-banner-figure">
+    <img class="basf-banner" [src]="banner.src" [alt]="banner.caption">
+    <figcaption>{{ copy.illustration }}</figcaption>
+  </figure>
+  <div class="basf-content">
+    <header>
+      <p class="small-label">{{ item().label }}</p>
+      <h3>{{ item().title }}</h3>
+    </header>
+    <div class="basf-text">
+      <p class="body-text">{{ item().description }}</p>
+      <p class="body-text">{{ copy.perspective }}</p>
+      <p class="body-text">{{ copy.project }}</p>
+    </div>
+    <app-photo-gallery [photos]="galleryPhotos()" [square]="true" [showPlaceholders]="true"
+      [placeholderLabel]="copy.placeholder" [closeLabel]="controls.close"
+      [previousLabel]="controls.previous" [nextLabel]="controls.next"></app-photo-gallery>
+    <app-experience-period experienceId="basf"></app-experience-period>
+  </div>
+</article>

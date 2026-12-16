@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 350" fill="none">
+  <defs>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" stroke="#31515e" stroke-width=".65"/></pattern>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#183542"/><stop offset="1" stop-color="#12232f"/></linearGradient>
+    <linearGradient id="tank"><stop stop-color="#22444d"/><stop offset=".5" stop-color="#315f60"/><stop offset="1" stop-color="#183841"/></linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h500v350H0z"/>
+  <path fill="url(#grid)" opacity=".65" d="M0 0h500v350H0z"/>
+  <g stroke="#446572" stroke-width="1" opacity=".75">
+    <path d="M20 24h12m-6-6v12M468 24h12m-6-6v12M20 326h12m-6-6v12M468 326h12m-6-6v12"/>
+    <path d="M43 287 260 333 467 231M43 281 251 180 467 225" stroke-dasharray="3 5"/>
+  </g>
+  <!-- Isometric process platform -->
+  <g stroke="#68b8a6" stroke-width="1.35" stroke-linejoin="round">
+    <path d="m58 266 186-89 199 45-186 92Z" fill="#1a3943"/>
+    <path d="m58 266 199 48 186-92v8l-186 92-199-48Z" fill="#16313a"/>
+    <path d="M257 314v8" />
+    <g opacity=".48" stroke-width=".8">
+      <path d="m78 257 199 48m-178-58 199 48m-178-58 199 48m-178-58 199 48m-178-58 199 48m-178-58 199 48m-178-58 199 48m-178-58 199 48"/>
+      <path d="m81 271 186-89m-163 95 186-90m-162 96 185-91m-161 96 185-91m-162 97 185-92m-162 98 185-93m-162 98 185-93"/>
+    </g>
+    <!-- Support columns -->
+    <path d="M112 259v-23l9-4v29m-4-26v24M254 290v-25l9-4v27m-4-24v26M388 232v-23l9-4v22" fill="#1b3942"/>
+    <!-- Left vessel -->
+    <path d="M106 224v20q24 15 48 0v-20" fill="#21414a"/>
+    <path d="M102 150v73c0 14 56 14 56 0v-73" fill="url(#tank)"/>
+    <ellipse cx="130" cy="150" rx="28" ry="11" fill="#30545a"/>
+    <path d="M102 190c0 14 56 14 56 0M108 164v52m44-52v52" opacity=".65"/>
+    <path d="M124 140v-10q6-5 12 0v10" fill="#24454b"/>
+    <!-- Central column -->
+    <path d="M214 222v35q25 15 50 0v-35" fill="#21414a"/>
+    <path d="M210 79v144c0 16 58 16 58 0V79" fill="url(#tank)"/>
+    <ellipse cx="239" cy="79" rx="29" ry="12" fill="#31565b"/>
+    <path d="M210 111c0 16 58 16 58 0m-58 34c0 16 58 16 58 0m-58 34c0 16 58 16 58 0m-58 32c0 16 58 16 58 0"/>
+    <path d="M217 93v119m44-119v119" opacity=".65"/>
+    <path d="M232 68V54q7-5 14 0v14" fill="#24454b"/>
+    <ellipse cx="239" cy="54" rx="7" ry="3" fill="#31565b"/>
+    <!-- Ladder -->
+    <g stroke="#8ad5bc" stroke-width="1">
+      <path d="M273 97v136m8-132v136m-8-129 8 4m-8 5 8 4m-8 5 8 4m-8 5 8 4m-8 5 8 4m-8 5 8 4m-8 5 8 4m-8 5 8 4m-8 5 8 4m-8 5 8 4m-8 5 8 4m-8 5 8 4m-8 5 8 4"/>
+    </g>
+    <!-- Right vessel -->
+    <path d="M322 208v22q25 14 50 0v-22" fill="#21414a"/>
+    <path d="M319 143v64c0 15 56 15 56 0v-64" fill="url(#tank)"/>
+    <ellipse cx="347" cy="143" rx="28" ry="11" fill="#31565b"/>
+    <path d="M319 177c0 15 56 15 56 0m-49-24v51m42-51v51" opacity=".7"/>
+    <path d="M341 133v-10q6-5 12 0v10" fill="#24454b"/>
+    <!-- Process piping -->
+    <g stroke="#8bdac0" stroke-width="2">
+      <path d="M154 214h22q5 0 9-3l25-12M154 220h23q5 0 10-3l23-12"/>
+      <path d="M268 195l23 5q7 1 12-2l16-8m-51 11 23 5q7 1 13-2l15-8"/>
+      <path d="M239 51V39q0-5 6-4l77 17q5 1 5 7v50q0 5 5 6l15 3v5"/>
+    </g>
+  </g>
+  <!-- Annotation leaders -->
+  <g stroke="#8bdac0" stroke-width="1" opacity=".9">
+    <path d="M210 87h-38l-16-20h-53"/><circle cx="210" cy="87" r="2.5" fill="#8bdac0"/>
+    <path d="M374 161h29l15-19h53"/><circle cx="374" cy="161" r="2.5" fill="#8bdac0"/>
+    <path d="M103 199H78l-15-16H29"/><circle cx="103" cy="199" r="2.5" fill="#8bdac0"/>
+  </g>
+  <g fill="#9bc6ba" font-family="Consolas,monospace" font-size="9" letter-spacing="1">
+    <text x="103" y="61">T-101</text><text x="420" y="136">V-102</text><text x="29" y="177">P-01</text>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+<main class="skills-page">
+  <div class="wrap">
+    <a class="back-link" [href]="navigation.homeLink('conhecimentos')"><span aria-hidden="true">←</span> {{ copy.back }}</a>
+    <div class="skills-hero">
+      <h1>{{ copy.title }}</h1>
+      <p class="intro">{{ copy.subtitle }}</p>
+    </div>
+    <div class="skill-stories">
+      <article class="skill-story" *ngFor="let item of details()" [id]="item.id">
+        <h2>{{ item.name }}</h2>
+        <div class="story-body">
+          <p class="body-text" *ngFor="let paragraph of item.paragraphs">{{ paragraph }}</p>
+          <details class="code-insert" open *ngIf="item.id === 'python'">
+            <summary>{{ copy.codeTitle }}</summary>
+            <p class="code-note">{{ copy.codeNote }}</p>
+            <pre tabindex="0"><code><span class="code-line" *ngFor="let line of code"><span *ngFor="let token of line" [class]="'syntax-' + token.kind">{{ token.text }}</span></span></code></pre>
+            <details class="full-code" (toggle)="onPythonSourceToggle($event)">
+              <summary>{{ copy.fullCodeLabel }}</summary>
+              <pre *ngIf="showFullPython" tabindex="0"><code><span class="code-line" *ngFor="let line of fullCode"><span *ngFor="let token of line" [class]="'syntax-' + token.kind">{{ token.text }}</span></span></code></pre>
+            </details>
+          </details>
+          <app-photo-gallery *ngIf="item.id === 'fusion'" [photos]="dronePhotos()"
+            [closeLabel]="galleryLabels.close" [previousLabel]="galleryLabels.previous" [nextLabel]="galleryLabels.next"></app-photo-gallery>
+        </div>
+      </article>
+    </div>
+    <a class="back-link bottom-back" [href]="navigation.homeLink('conhecimentos')"><span aria-hidden="true">←</span> {{ copy.back }}</a>
+  </div>
+</main>
