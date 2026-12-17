@@ -1,6 +1,6 @@
 import { Language } from './content';
 
-export type SkillId = 'excel' | 'python' | 'powerbi' | 'powerplatform' | 'linux' | 'fusion' | 'office' | 'adobe';
+export type SkillId = 'excel' | 'python' | 'powerbi' | 'powerplatform' | 'linux' | 'fusion' | 'office' | 'adobe' | 'greenbelt';
 export interface SkillDetail {
   id: SkillId;
   name: string;
@@ -11,36 +11,63 @@ export const overviewContent = {
   pt: {
     heading: 'Competências',
     intro: 'Estas são as áreas em que concentro meus conhecimentos e minha experiência.',
-    link: 'Conhecer minhas habilidades e softwares',
+    highlights: [
+      { id: 'renovation', title: 'Gestão de projetos', description: 'Na Engenharia de Projetos da BASF, trabalhei na reforma desta sala. Aprendi a conciliar o planejamento da obra com as necessidades de quem usa o espaço.' },
+      { id: 'data', title: 'Dados e ferramentas', description: 'Uso Excel, Power BI e Power Platform para organizar dados e automatizar tarefas. Também programo em Python e VBA.' },
+      { id: 'team', title: 'Trabalho em equipe', description: 'Na Sky Mammoths, trabalhei com as outras áreas na preparação para as competições, primeiro como membro da mecânica, depois como diretor de Mecânica e presidente.' },
+      { id: 'improvement', title: 'Melhoria contínua', description: 'Na BASF Agro LATAM, ajudei a redesenhar o programa de melhoria contínua e participo da gestão das iniciativas e do reconhecimento dos projetos de destaque na região.' }
+    ],
+    skillsIntro: 'Como aplico meus conhecimentos de engenharia, dados e gestão e quais ferramentas uso no dia a dia.',
+    projectsIntro: 'Conheça meus projetos de digitalização industrial, melhoria contínua na América Latina e pesquisa em bioprocessos.',
+    projectLinks: ['Como uso a Power Platform', 'Minha experiência na BASF', 'Conheça a pesquisa na USP'],
     educationHeading: 'Formação e idiomas',
     title: 'Habilidades e softwares',
-    subtitle: 'Aqui conto como aprendi a usar essas ferramentas e como elas passaram a fazer parte da minha trajetória.',
-    back: 'Voltar às competências',
-    codeTitle: 'Modelagem de diagramas de fases em Python',
+    subtitle: 'Escolha uma habilidade para conhecer minha experiência com ela.',
+    course: 'Curso no LinkedIn Learning',
+    back: 'Voltar à página inicial',
+    codeTitle: 'Modelagem de diagramas de fases',
     codeNote: 'Trecho do meu projeto de modelagem de diagramas de fases de misturas. O programa lê dados em YAML, calcula o equilíbrio e gera gráficos com NumPy, SciPy e Matplotlib.',
     fullCodeLabel: 'Ver código completo'
   },
   en: {
     heading: 'Skills',
     intro: 'These are the areas where I focus my knowledge and experience.',
-    link: 'Explore my skills and software',
+    highlights: [
+      { id: 'renovation', title: 'Project management', description: 'As a Project Engineering intern at BASF, I worked on the renovation of this office. I learned to balance project planning with the needs of the people who use the space.' },
+      { id: 'data', title: 'Data and tools', description: 'I use Excel, Power BI and Power Platform to organize data and automate tasks. I also write code in Python and VBA.' },
+      { id: 'team', title: 'Teamwork', description: 'At Sky Mammoths, I worked with other teams to prepare for competitions, first as a mechanical team member, then as mechanical director and president.' },
+      { id: 'improvement', title: 'Continuous improvement', description: 'At BASF Agro LATAM, I helped redesign the continuous improvement program. I also help manage initiatives and recognize outstanding projects across Latin America.' }
+    ],
+    skillsIntro: 'My background in engineering, data analysis and management, along with the tools I use every day.',
+    projectsIntro: 'Explore my work in industrial digitalization, continuous improvement across Latin America and bioprocess research.',
+    projectLinks: ['How I use Power Platform', 'My experience at BASF', 'Explore my research at USP'],
     educationHeading: 'Education and languages',
     title: 'Skills and software',
-    subtitle: 'Here I share how I learned to use these tools and how they became part of my work.',
-    back: 'Back to skills overview',
-    codeTitle: 'Phase diagram modeling in Python',
+    subtitle: 'Choose a skill to learn how I use it.',
+    course: 'LinkedIn Learning course',
+    back: 'Back to home',
+    codeTitle: 'Phase diagram modeling',
     codeNote: 'An excerpt from my mixture phase diagram project. The program reads YAML data, calculates equilibrium and plots results with NumPy, SciPy and Matplotlib.',
     fullCodeLabel: 'View full code'
   },
   es: {
     heading: 'Competencias',
     intro: 'Estas son las áreas en las que concentro mis conocimientos y experiencia.',
-    link: 'Conocer mis habilidades y software',
+    highlights: [
+      { id: 'renovation', title: 'Gestión de proyectos', description: 'Durante mis prácticas en Ingeniería de Proyectos en BASF, trabajé en la reforma de esta oficina. Aprendí a conciliar la planificación de la obra con las necesidades de quienes usan el espacio.' },
+      { id: 'data', title: 'Datos y herramientas', description: 'Uso Excel, Power BI y Power Platform para organizar datos y automatizar tareas. También programo en Python y VBA.' },
+      { id: 'team', title: 'Trabajo en equipo', description: 'En Sky Mammoths colaboré con las demás áreas para preparar las competiciones, primero como miembro del equipo de mecánica, luego como director de Mecánica y presidente.' },
+      { id: 'improvement', title: 'Mejora continua', description: 'En BASF Agro LATAM participé en el rediseño del programa de mejora continua. También colaboro en la gestión de iniciativas y el reconocimiento de proyectos destacados en la región.' }
+    ],
+    skillsIntro: 'Mi experiencia en ingeniería, análisis de datos y gestión, junto con las herramientas que uso a diario.',
+    projectsIntro: 'Conoce mis proyectos de digitalización industrial, mejora continua en América Latina e investigación en bioprocesos.',
+    projectLinks: ['Cómo uso Power Platform', 'Mi experiencia en BASF', 'Mi investigación en la USP'],
     educationHeading: 'Formación e idiomas',
     title: 'Habilidades y software',
-    subtitle: 'Aquí cuento cómo aprendí a usar estas herramientas y cómo se incorporaron a mi trayectoria.',
-    back: 'Volver a competencias',
-    codeTitle: 'Modelado de diagramas de fases en Python',
+    subtitle: 'Elige una habilidad para conocer mi experiencia con ella.',
+    course: 'Curso de LinkedIn Learning',
+    back: 'Volver al inicio',
+    codeTitle: 'Modelado de diagramas de fases',
     codeNote: 'Fragmento de mi proyecto de diagramas de fases de mezclas. El programa lee datos YAML, calcula el equilibrio y genera gráficos con NumPy, SciPy y Matplotlib.',
     fullCodeLabel: 'Ver código completo'
   }
@@ -48,9 +75,9 @@ export const overviewContent = {
 
 const names: Record<SkillId, string> = {
   excel: 'Excel & VBA', python: 'Python', powerbi: 'Power BI', powerplatform: 'Power Platform',
-  linux: 'GNU/Linux', fusion: 'Autodesk Fusion 360', office: 'Microsoft Office', adobe: 'Adobe'
+  linux: 'GNU/Linux', fusion: 'Autodesk Fusion 360', office: 'Microsoft Office', adobe: 'Adobe', greenbelt: 'Green Belt'
 };
-const order: SkillId[] = ['excel', 'python', 'powerbi', 'powerplatform', 'linux', 'fusion', 'office', 'adobe'];
+const order: SkillId[] = ['excel', 'powerbi', 'powerplatform', 'linux', 'fusion', 'office', 'adobe', 'greenbelt', 'python'];
 
 const stories: Record<Language, Record<SkillId, string[]>> = {
   pt: {
@@ -58,9 +85,12 @@ const stories: Record<Language, Record<SkillId, string[]>> = {
       'Aprendi a trabalhar com Excel de forma autodidata e fui aprofundando meu conhecimento à medida que precisei organizar volumes maiores de dados. Hoje uso fórmulas, tabelas dinâmicas e recursos de análise para estruturar planilhas e facilitar a leitura das informações.',
       'Também desenvolvo macros em VBA para automatizar tarefas repetitivas. Gosto de entender a sequência de operações antes de escrever uma macro, pensando em como a planilha será usada por outras pessoas.'
     ],
+    greenbelt: [
+      'No curso Green Belt do LinkedIn Learning, meu foco é entender como definir um problema, investigar suas causas e avaliar se uma mudança trouxe a melhoria esperada.'
+    ],
     python: [
       'Comecei a estudar Python pelo interesse em programação e cálculos numéricos. Na graduação, passei a usar a linguagem para analisar dados de processos e acompanhar os resultados dos meus estudos de engenharia.',
-      'Tenho familiaridade com NumPy, SciPy e Matplotlib. Gosto especialmente de combinar o cálculo numérico com gráficos que me ajudem a interpretar o comportamento de um sistema. Abaixo compartilho um trecho de um trabalho da faculdade.'
+      'Tenho familiaridade com NumPy, SciPy e Matplotlib. Gosto especialmente de combinar o cálculo numérico com gráficos que me ajudem a interpretar o comportamento de um sistema.'
     ],
     powerbi: [
       'Comecei a explorar Power BI e ampliei meu uso da ferramenta durante o estágio na BASF. Trabalhei com a organização de dados e a visualização de informações para apoiar o acompanhamento de atividades operacionais.',
@@ -92,9 +122,12 @@ const stories: Record<Language, Record<SkillId, string[]>> = {
       'I taught myself Excel and deepened my knowledge as I began organizing larger amounts of data. I use formulas, pivot tables and analysis features to structure spreadsheets and make information easier to read.',
       'I also develop VBA macros to automate repetitive tasks. Before writing a macro, I like to understand the sequence of operations and how other people will use the workbook.'
     ],
+    greenbelt: [
+      'In the LinkedIn Learning Green Belt course, I focus on how to define a problem, investigate its causes and assess whether a change led to the expected improvement.'
+    ],
     python: [
       'I started learning Python out of an interest in programming and numerical calculations. During my degree, I began using it to analyze process data and explore engineering results.',
-      'I am familiar with NumPy, SciPy and Matplotlib. I particularly enjoy combining numerical calculations with plots that help me interpret a system. Below is an excerpt from my university coursework.'
+      'I am familiar with NumPy, SciPy and Matplotlib. I particularly enjoy combining numerical calculations with plots that help me interpret a system.'
     ],
     powerbi: [
       'I started exploring Power BI and expanded my use of it during my BASF internship. I worked on organizing data and visualizing information to support operational tracking.',
@@ -126,9 +159,12 @@ const stories: Record<Language, Record<SkillId, string[]>> = {
       'Aprendí Excel de forma autodidacta y profundicé mis conocimientos al organizar mayores cantidades de datos. Uso fórmulas, tablas dinámicas y herramientas de análisis para estructurar hojas de cálculo y facilitar la lectura.',
       'También desarrollo macros en VBA para automatizar tareas repetitivas. Antes de escribir una macro, me gusta entender la secuencia de operaciones y cómo otras personas usarán el archivo.'
     ],
+    greenbelt: [
+      'En el curso Green Belt de LinkedIn Learning, me interesa aprender a definir un problema, investigar sus causas y evaluar si un cambio produjo la mejora esperada.'
+    ],
     python: [
       'Empecé a estudiar Python por mi interés en la programación y los cálculos numéricos. Durante la carrera comencé a usarlo para analizar datos de procesos y explorar resultados de ingeniería.',
-      'Tengo experiencia con NumPy, SciPy y Matplotlib. Disfruto combinar cálculos numéricos con gráficos que me ayuden a interpretar un sistema. A continuación comparto un fragmento de un trabajo de la universidad.'
+      'Tengo experiencia con NumPy, SciPy y Matplotlib. Disfruto combinar cálculos numéricos con gráficos que me ayuden a interpretar un sistema.'
     ],
     powerbi: [
       'Empecé a explorar Power BI y amplié su uso durante mis prácticas en BASF. Trabajé en la organización y visualización de datos para apoyar el seguimiento operativo.',

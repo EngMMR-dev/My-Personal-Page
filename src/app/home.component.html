@@ -5,7 +5,7 @@
         <h1>Matheus<br>Marcondes Ramos</h1>
         <p class="role">{{ copy.role }}</p><p class="intro">{{ copy.intro }}</p>
         <div class="hero-actions">
-          <a class="button primary" [href]="navigation.homeLink('projetos')">{{ copy.explore }} <span aria-hidden="true">↗</span></a>
+          <a class="button primary" [href]="navigation.homeLink('formacao-idiomas')">{{ overview.educationHeading }} <span aria-hidden="true">↓</span></a>
           <a class="button secondary" [href]="navigation.homeLink('contato')">{{ copy.contact }}</a>
           <button class="button secondary" type="button" (click)="printResume()">{{ copy.resume }}</button>
         </div>
@@ -35,7 +35,7 @@
               <app-basf-experience [item]="item" [photos]="photos()[i]"></app-basf-experience>
             }
             @case ('research') {
-              <app-research-experience [item]="item" [photos]="photos()[i]"></app-research-experience>
+              <app-research-experience id="pesquisa" [item]="item" [photos]="photos()[i]"></app-research-experience>
             }
             @case ('drones') {
               <app-sky-experience [item]="item" [photos]="photos()[i]"></app-sky-experience>
@@ -69,14 +69,26 @@
   </section>
   <section id="conhecimentos" class="section">
     <div class="wrap">
-      <h2>{{ overview.heading }}</h2>
-      <p class="body-text overview-intro">{{ overview.intro }}</p>
-      <div class="skills-grid">
-        <article class="skill" *ngFor="let skill of copy.skills"><h3>{{ skill.title }}</h3><p class="body-text">{{ skill.description }}</p></article>
+      <div class="portfolio-links">
+        <a class="portfolio-link" data-return-to="conhecimentos" [href]="navigation.skillsLink">
+          <div class="banner-photo"><img src="gallery/sky-workshop.jpg" loading="lazy" alt=""></div>
+          <div class="banner-copy">
+            <h2>{{ overview.heading }}</h2>
+            <span class="banner-arrow" aria-hidden="true">↗</span>
+            <p class="body-text">{{ overview.skillsIntro }}</p>
+          </div>
+        </a>
+        <a class="portfolio-link" data-return-to="conhecimentos" [href]="navigation.projectsLink">
+          <div class="banner-photo"><img src="gallery/basf-plant.jpg" loading="lazy" alt=""></div>
+          <div class="banner-copy">
+            <h2>{{ copy.projectTitle }}</h2>
+            <span class="banner-arrow" aria-hidden="true">↗</span>
+            <p class="body-text">{{ overview.projectsIntro }}</p>
+          </div>
+        </a>
       </div>
-      <a class="button primary skills-link" href="#/habilidades">{{ overview.link }} <span aria-hidden="true">↗</span></a>
-      <div class="education-block">
-        <h3>{{ overview.educationHeading }}</h3>
+      <div id="formacao-idiomas" class="education-block">
+        <h2>{{ overview.educationHeading }}</h2>
         <div class="education-grid">
           <article><h3>{{ copy.education }}</h3><p>{{ copy.educationDetail }}</p></article>
           <article><h3>{{ copy.technical }}</h3><p>{{ copy.technicalDetail }}</p></article>
@@ -85,17 +97,7 @@
       </div>
     </div>
   </section>
-  <section id="projetos" class="section alternate">
-    <div class="wrap">
-      <h2>{{ copy.projectTitle }}</h2>
-      <div class="project-grid">
-        <article class="project-card" *ngFor="let item of copy.projects">
-          <p class="small-label">{{ item.label }}</p><h3>{{ item.title }}</h3>
-          <p class="body-text">{{ item.description }}</p>
-        </article>
-      </div>
-    </div>
-  </section>
+  <app-consulting></app-consulting>
   <section id="contato" class="section">
     <div class="wrap contact-box">
       <div>

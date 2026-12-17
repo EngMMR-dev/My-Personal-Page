@@ -1,0 +1,61 @@
+<div class="network" role="img" [attr.aria-label]="copy.diagram">
+  <svg class="connections" viewBox="0 0 600 450" preserveAspectRatio="none" fill="none" aria-hidden="true">
+    <g class="routes">
+      <path d="M75 75H525M75 225H525M75 375H525"/>
+      <path d="M75 75C-4 75-4 225 75 225C-4 225-4 375 75 375"/>
+      <path d="M225 75C110 75 166 225 300 225C434 225 490 75 375 75"/>
+      <path d="M525 75C604 75 604 225 525 225C604 225 604 375 525 375"/>
+      <path d="M75 375C170 375 155 225 300 225C453 225 453 375 300 375"/>
+    </g>
+    <path class="signal" d="M75 225H300C453 225 453 375 300 375H525C604 375 604 225 525 225"/>
+  </svg>
+  <div class="node">
+    <span class="tile"><img src="integrations/excel.svg" alt=""></span>
+    <span>Excel</span>
+  </div>
+  <div class="node">
+    <span class="tile"><img src="integrations/sharepoint.svg" alt=""></span>
+    <span>SharePoint</span>
+  </div>
+  <div class="node">
+    <span class="tile"><img src="integrations/microsoft-dataverse.svg" alt=""></span>
+    <span>Dataverse</span>
+  </div>
+  <div class="node">
+    <span class="tile"><img src="integrations/power-bi.svg" alt=""></span>
+    <span>Power BI</span>
+  </div>
+  <div class="node team">
+    <span class="tile">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M5 17a11 11 0 0 1 8-10M19 7a11 11 0 0 1 8 10M13 12V5h6v7M3 17h26v3H3zM9 20a7 7 0 0 0 14 0"/>
+      </svg>
+    </span>
+    <span>{{ copy.operations }}</span>
+  </div>
+  <div class="node central">
+    <span class="tile"><img src="integrations/power-apps.svg" alt=""></span>
+    <span>Power Apps</span>
+  </div>
+  <div class="node team">
+    <span class="tile">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="10" r="4.5"/>
+        <path d="M8 26v-1a8 8 0 0 1 16 0v1M6 9a3.5 3.5 0 0 0 0 7m-4 8a6 6 0 0 1 5-5M26 9a3.5 3.5 0 0 1 0 7m4 8a6 6 0 0 0-5-5"/>
+      </svg>
+    </span>
+    <span>{{ copy.leadership }}</span>
+  </div>
+  <div class="node" title="Microsoft Copilot Studio">
+    <span class="tile"><img src="integrations/copilot-studio.svg" alt="Microsoft Copilot Studio"></span>
+    <span>{{ copy.ai }}</span>
+  </div>
+  <div class="node automation">
+    <span class="tile"><img src="integrations/power-automate.svg" alt=""></span>
+    <span>Power Automate</span>
+  </div>
+  <div class="node">
+    <span class="tile"><img src="integrations/outlook.svg" alt=""></span>
+    <span>{{ copy.email }}</span>
+  </div>
+</div>

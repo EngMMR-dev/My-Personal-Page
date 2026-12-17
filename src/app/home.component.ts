@@ -10,13 +10,14 @@ import { ResearchExperienceComponent } from './research-experience.component';
 import { SkyExperienceComponent } from './sky-experience.component';
 import { ExperienceBackdropComponent } from './experience-backdrop.component';
 import { ExperiencePeriodComponent } from './experience-period.component';
+import { ConsultingComponent } from './consulting.component';
 import { TurntableComponent } from './turntable.component';
 import { ChemicalPlantGraphicComponent } from './chemical-plant-graphic.component';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, PhotoGalleryComponent, BasfExperienceComponent, ResearchExperienceComponent, SkyExperienceComponent, ExperiencePeriodComponent, ExperienceBackdropComponent, ChemicalPlantGraphicComponent, TurntableComponent],
+  imports: [CommonModule, PhotoGalleryComponent, BasfExperienceComponent, ResearchExperienceComponent, SkyExperienceComponent, ExperiencePeriodComponent, ExperienceBackdropComponent, ChemicalPlantGraphicComponent, TurntableComponent, ConsultingComponent],
   templateUrl: './home.component.html'
 })
 export class HomeComponent {

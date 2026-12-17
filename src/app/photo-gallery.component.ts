@@ -9,7 +9,7 @@ import { Photo } from './gallery';
   template: `
     <div class="photo-gallery" [class.square-gallery]="square" [class.portrait-gallery]="portrait">
       <button type="button" class="photo-tile" *ngFor="let photo of photos; let i = index" (click)="open(i)">
-        <img [src]="photo.src" [alt]="photo.caption" loading="lazy">
+        <img [src]="photo.thumbnail?.src ?? photo.src" [alt]="photo.caption" loading="lazy">
         <span *ngIf="showCaptions">{{ photo.caption }}</span>
       </button>
       <div class="photo-placeholder" *ngFor="let slot of (showPlaceholders ? emptySlots : [])">
@@ -24,7 +24,9 @@ import { Photo } from './gallery';
     <dialog #viewer class="photo-viewer" (click)="backdrop($event)" (keydown)="onKey($event)">
       <div class="viewer-content">
         <button type="button" class="viewer-close" (click)="viewer.close()" [attr.aria-label]="closeLabel">×</button>
-        <img *ngIf="photos[selected] as photo" [src]="photo.src" [alt]="photo.caption">
+        <img *ngIf="photos[selected] as photo" [src]="photo.src" [alt]="photo.caption" loading="lazy"
+          [style.aspect-ratio]="photo.thumbnail?.aspectRatio"
+          [style.background]="photo.thumbnail ? 'url(' + photo.thumbnail.src + ') center / contain no-repeat' : null">
         <div class="viewer-footer">
           <p>{{ photos[selected]?.caption }}</p>
           <div class="viewer-controls" *ngIf="photos.length > 1">

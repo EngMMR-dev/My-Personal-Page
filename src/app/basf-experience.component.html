@@ -10,15 +10,15 @@
         <h3>{{ item().title }}</h3>
       </header>
       <app-experience-period experienceId="basf"></app-experience-period>
-      <details class="experience-details">
+      <details class="experience-details" id="estagio-basf">
         <summary>
           <span class="when-closed">{{ copy.read }}</span>
           <span class="when-open">{{ copy.collapse }}</span>
         </summary>
         <div class="experience-copy">
           <p class="body-text">{{ item().description }}</p>
-          <p class="body-text">{{ copy.perspective }}</p>
-          <p class="body-text">{{ copy.project }}</p>
+          <p class="body-text">{{ copy.benchmarking }}</p>
+          <p class="body-text">{{ copy.digital }}</p>
         </div>
       </details>
     </div>

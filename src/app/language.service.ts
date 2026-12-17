@@ -25,7 +25,6 @@ export class LanguageService {
   set(language: Language): void {
     this.selected.set(language);
     this.document.documentElement.lang = this.options.find(option => option.code === language)!.locale;
-    this.document.title = 'Matheus Marcondes Ramos | ' + (language === 'pt' ? 'Portfólio' : language === 'es' ? 'Portafolio' : 'Portfolio');
     try { this.document.defaultView?.sessionStorage.setItem('portfolio-language', language); } catch {}
   }
 }

@@ -1,0 +1,21 @@
+<main class="detail-page wrap">
+  <a class="back-link" [href]="navigation.homeLink('conhecimentos')"><span aria-hidden="true">←</span> {{ overview.back }}</a>
+  <header class="detail-header">
+    <h1>{{ copy.projectTitle }}</h1>
+    <p class="intro">{{ overview.projectsIntro }}</p>
+  </header>
+  <div class="project-grid">
+    @for (item of copy.projects; track $index) {
+      <article class="project-card">
+        <img [src]="features[$index].src" alt="">
+        <div class="project-info">
+          <p class="small-label">{{ item.label }}</p>
+          <h2>{{ item.title }}</h2>
+          <p class="body-text">{{ item.description }}</p>
+          <a class="back-link" [href]="features[$index].href">{{ overview.projectLinks[$index] }} <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    }
+  </div>
+  <a class="back-link bottom-back" [href]="navigation.skillsLink">{{ overview.heading }} <span aria-hidden="true">→</span></a>
+</main>

@@ -6,24 +6,24 @@ import { LanguageService } from './language.service';
 import { PhotoGalleryComponent } from './photo-gallery.component';
 import { ExperiencePeriodComponent } from './experience-period.component';
 
-const details: Record<Language, { project: string; perspective: string; read: string; collapse: string; illustration: string }> = {
+const details: Record<Language, { benchmarking: string; digital: string; read: string; collapse: string; illustration: string }> = {
   pt: {
-    project: 'Em um dos meus projetos de estágio, estou trabalhando com a proposta de um terminal industrial para consulta digital de Fichas de Segurança em campo. Tenho considerado como o acesso à documentação pode se integrar à rotina dos operadores, levando em conta a localização do equipamento e a experiência do usuário.',
-    perspective: 'Essa experiência tem me permitido aproximar a engenharia de processos das ferramentas digitais. Uso Excel, SharePoint Lists, Dataverse e Power BI para organizar e acompanhar informações. Exploro diariamente as ferramentas da Power Platform para desenvolver soluções voltadas à operação, tanto na produção quanto no corporativo.',
+    benchmarking: 'Em visitas de benchmarking à Embraer e à Bracell, acompanhei minha liderança para conhecer como essas empresas conduzem seus programas de melhoria. Participei diretamente da concepção do novo formato do programa da BASF e auxilio na gestão das iniciativas e no reconhecimento dos projetos de destaque.',
+    digital: 'Na digitalização, uso diversas ferramentas para organizar e acompanhar dados da operação. Em um dos projetos de estágio, desenvolvi um terminal industrial para consultar fichas de segurança em campo e avaliei como a localização e a interface poderiam facilitar o uso pelos operadores.',
     read: 'Ler sobre o estágio',
     collapse: 'Mostrar menos',
     illustration: 'Imagem alterada por IA'
   },
   en: {
-    project: 'In one of my internship projects, I am working on a proposal for an industrial terminal that would provide digital access to safety sheets in the field. I have been considering how access to documentation can fit into operators’ routines, taking into account equipment placement and user experience.',
-    perspective: 'This experience has allowed me to bring process engineering closer to digital tools. I use Excel, SharePoint Lists, Dataverse and Power BI to organize and track information, and I explore Power Platform tools daily to develop solutions for both production and corporate operations.',
+    benchmarking: 'I joined my managers on benchmarking visits to Embraer and Bracell to learn how they run their improvement programs. I helped shape the new program at BASF and now assist with initiative management and the recognition of outstanding projects.',
+    digital: 'In digitalization, I use various tools to organize and track operational data. For one of my internship projects, I developed an industrial terminal for accessing safety sheets in the field and evaluated how its location and interface could make it easier for operators to use.',
     read: 'Read about my internship',
     collapse: 'Show less',
     illustration: 'AI-altered illustration'
   },
   es: {
-    project: 'En uno de mis proyectos de prácticas, estoy trabajando en la propuesta de un terminal industrial para consultar fichas de seguridad en formato digital en el campo. He considerado cómo integrar el acceso a la documentación en la rutina de los operadores, teniendo en cuenta la ubicación del equipo y la experiencia del usuario.',
-    perspective: 'Esta experiencia me ha permitido acercar la ingeniería de procesos a las herramientas digitales. Utilizo Excel, SharePoint Lists, Dataverse y Power BI para organizar y dar seguimiento a la información, y exploro a diario las herramientas de Power Platform para desarrollar soluciones orientadas tanto a la producción como al ámbito corporativo.',
+    benchmarking: 'Acompañé a mis responsables en visitas de benchmarking a Embraer y Bracell para conocer cómo gestionan sus programas de mejora. Participé directamente en el diseño del nuevo formato del programa de BASF y colaboro en la gestión de las iniciativas y en el reconocimiento de los proyectos destacados.',
+    digital: 'En la digitalización, utilizo diversas herramientas para organizar y supervisar los datos operativos. En uno de mis proyectos de prácticas desarrollé una terminal industrial para consultar fichas de seguridad en campo y evalué cómo su ubicación e interfaz podrían facilitar el uso por parte de los operadores.',
     read: 'Leer sobre mis prácticas',
     collapse: 'Mostrar menos',
     illustration: 'Imagen generada por IA'

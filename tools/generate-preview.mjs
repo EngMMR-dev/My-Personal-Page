@@ -20,8 +20,13 @@ const media = await Promise.all([
 ].map(async ([name, type]) => [
   name, 'data:' + type + ';base64,' + (await readFile(new URL(name, build))).toString('base64')
 ]));
-const galleryImages = await Promise.all((await readdir(new URL('gallery/', build))).filter(name => name.endsWith('.jpg')).map(async name => [
-  'gallery/' + name, 'data:image/jpeg;base64,' + (await readFile(new URL('gallery/' + name, build))).toString('base64')
+const integrationIcons = await Promise.all((await readdir(new URL('integrations/', build)))
+  .filter(name => name.endsWith('.svg')).map(async name => {
+    const path = 'integrations/' + name;
+    return [path, await svgData(path)];
+  }));
+const galleryImages = await Promise.all((await readdir(new URL('gallery/', build))).filter(name => /\.(jpg|webp)$/.test(name)).map(async name => [
+  'gallery/' + name, 'data:image/' + (name.endsWith('.webp') ? 'webp' : 'jpeg') + ';base64,' + (await readFile(new URL('gallery/' + name, build))).toString('base64')
 ]));
 html = html.replace(/<base[^>]*>/g, '').replace(/<noscript>[\s\S]*?<\/noscript>/g, '');
 html = html.replace('href="favicon.svg"', 'href="' + favicon + '"');
@@ -35,8 +40,7 @@ for (const match of scripts) {
   let js = (await readFile(new URL(match[1], build), 'utf8'))
     .replaceAll('profile.png', profile).replaceAll('skills/drone-flight.jpg', drone)
     .replaceAll('illustrations/chemical-plant.svg', plant).replace(/<\/script/gi, '<\\/script');
-  for (const [name, data] of galleryImages) js = js.replaceAll(name, data);
-  for (const [name, data] of media) js = js.replaceAll(name, data);
+  for (const [name, data] of [...galleryImages, ...media, ...integrationIcons]) js = js.replaceAll(name, data);
   html = html.replace(match[0], () => '<script type="module">' + js + '</script>');
 }
 await writeFile(new URL('preview.html', root), html, 'utf8');

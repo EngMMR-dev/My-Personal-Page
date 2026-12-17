@@ -4,7 +4,8 @@
       <span>Matheus <strong>Ramos</strong></span>
     </a>
     <nav class="navigation" [attr.aria-label]="language === 'pt' ? 'Navegação principal' : language === 'es' ? 'Navegación principal' : 'Main navigation'">
-      <a *ngFor="let section of sections; let i = index" [href]="navigation.homeLink(section)">{{ copy.nav[i] }}</a>
+      <a *ngFor="let section of sections; let i = index" [href]="section.href"
+        [attr.aria-current]="section.page === navigation.page() ? 'page' : null">{{ copy.nav[i] }}</a>
     </nav>
     <div class="language" aria-label="Language">
       <button *ngFor="let option of languages" type="button" (click)="setLanguage(option.code)"
@@ -16,6 +17,7 @@
 
 <app-home *ngIf="navigation.page() === 'home'"></app-home>
 <app-skills *ngIf="navigation.page() === 'skills'"></app-skills>
+<app-projects *ngIf="navigation.page() === 'projects'"></app-projects>
 <footer><div class="wrap footer-inner"><span>© {{ 2026 }} Matheus Marcondes Ramos</span><span>{{ copy.footer }}</span></div></footer>
 <dialog #languageDialog class="language-dialog" aria-labelledby="language-title" aria-describedby="language-description">
   <div class="dialog-icon" aria-hidden="true">

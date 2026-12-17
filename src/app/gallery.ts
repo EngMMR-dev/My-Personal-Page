@@ -2,14 +2,56 @@ import { Language } from './content';
 
 export interface Photo {
   src: string;
+  thumbnail?: { src: string; aspectRatio: string };
   caption: string;
 }
-type PhotoDefinition = { src: string; caption: Record<Language, string> };
+type PhotoDefinition = Omit<Photo, 'caption'> & { caption: Record<Language, string> };
 const gallery: Record<string, PhotoDefinition[]> = {
+  renovation: [
+    { src: 'skills/basf-renovation.webp', caption: { pt: 'Na sala que reformei na BASF', en: 'In the office I renovated at BASF', es: 'En la oficina que renové en BASF' } }
+  ],
+  excel: [
+    { src: 'skills/vba.png', caption: { pt: 'Cálculo de raízes em VBA', en: 'Root finding in VBA', es: 'Cálculo de raíces en VBA' } }
+  ],
+  powerbi: [
+    { src: 'integrations/power-bi.svg', caption: { pt: 'Power BI', en: 'Power BI', es: 'Power BI' } }
+  ],
+  powerplatform: [
+    { src: 'integrations/power-apps.svg', caption: { pt: 'Power Apps', en: 'Power Apps', es: 'Power Apps' } },
+    { src: 'integrations/power-automate.svg', caption: { pt: 'Power Automate', en: 'Power Automate', es: 'Power Automate' } },
+    { src: 'integrations/microsoft-dataverse.svg', caption: { pt: 'Dataverse', en: 'Dataverse', es: 'Dataverse' } }
+  ],
+  office: [
+    { src: 'skills/office.png', caption: { pt: 'Microsoft Office', en: 'Microsoft Office', es: 'Microsoft Office' } }
+  ],
+  adobe: [
+    { src: 'skills/adobe.png', caption: { pt: 'Aplicativos Adobe', en: 'Adobe apps', es: 'Aplicaciones Adobe' } }
+  ],
+  linux: [
+    { src: 'skills/linux.png', caption: { pt: 'Meu ambiente no Arch Linux', en: 'My Arch Linux desktop', es: 'Mi escritorio de Arch Linux' } }
+  ],
+  fusion: [
+    { src: 'skills/fusion360.jpg', caption: { pt: 'Modelo de aeronave no Fusion 360', en: 'Aircraft model in Fusion 360', es: 'Modelo de aeronave en Fusion 360' } }
+  ],
   basf: [
     { src: 'gallery/basf-plant.jpg', caption: { pt: 'Unidade industrial da BASF', en: 'BASF industrial site', es: 'Planta industrial de BASF' } },
-    { src: 'gallery/basf-field.jpg', caption: { pt: 'Eu em uma fazenda da BASF', en: 'Visiting a BASF farm', es: 'En una finca de BASF' } },
-    { src: 'gallery/basf-cotton.jpg', caption: { pt: 'Algodão em campo', en: 'Cotton in the field', es: 'Algodón en el campo' } }
+    {
+      src: 'gallery/basf-office.webp',
+      thumbnail: { src: 'gallery/basf-office-thumb.webp', aspectRatio: '4 / 3' },
+      caption: {
+        pt: 'No escritório que reformei na BASF',
+        en: 'In the office I renovated at BASF',
+        es: 'En la oficina que renové en BASF'
+      }
+    },
+    {
+      src: 'gallery/Estação BASF prototipo e codigo.png',
+      caption: {
+        pt: 'Protótipo de consulta às fichas de segurança',
+        en: 'Safety data sheet lookup prototype',
+        es: 'Prototipo de consulta de fichas de seguridad'
+      }
+    }
   ],
   drones: [
     { src: 'gallery/sky-f450.jpg', caption: { pt: 'F450 em voo', en: 'F450 in flight', es: 'F450 en vuelo' } },
@@ -31,5 +73,5 @@ export const galleryControls = {
   es: { close: 'Cerrar', previous: 'Foto anterior', next: 'Foto siguiente' }
 };
 export function getPhotos(group: string, language: Language): Photo[] {
-  return (gallery[group] ?? []).map(photo => ({ src: photo.src, caption: photo.caption[language] }));
+  return (gallery[group] ?? []).map(photo => ({ ...photo, caption: photo.caption[language] }));
 }

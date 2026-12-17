@@ -1,0 +1,20 @@
+:host { display: block; }
+.consulting {
+  background:
+    radial-gradient(ellipse at 74% 48%, #46345188, transparent 46%),
+    linear-gradient(115deg, #23313e, #262c3a 60%, #252e3d);
+}
+.consulting-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+.offer h2 { text-wrap: balance; }
+.offer p { color: #c7d1df; margin-top: 16px; }
+.offer .aside { color: var(--accent-hover); font-style: italic; overflow-wrap: anywhere; }
+.offer .button { margin-top: 22px; }
+@media (max-width: 850px) {
+  .consulting-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .consulting { background: radial-gradient(ellipse at 50% 75%, #44354d, transparent 60%), #242f3f; }
+}
