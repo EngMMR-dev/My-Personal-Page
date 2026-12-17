@@ -6,26 +6,26 @@ import { LanguageService } from './language.service';
 import { PhotoGalleryComponent } from './photo-gallery.component';
 import { ExperiencePeriodComponent } from './experience-period.component';
 
-const details: Record<Language, { project: string; perspective: string; placeholder: string; period: string; illustration: string }> = {
+const details: Record<Language, { project: string; perspective: string; read: string; collapse: string; illustration: string }> = {
   pt: {
-    project: 'Em um dos meus projetos de estágio, estou trabalhando com a proposta de um terminal industrial para consulta digital de Fichas de Segurança em campo. Tenho considerado como o acesso à documentação pode se integrar à rotina dos operadores, levando em conta a localização do equipamento e experiencia do usuário.',
-    perspective: 'Essa experiência tem me permitido aproximar a engenharia de processos das ferramentas digitais. Uso Excel, Sharepoint Lists, Dataverse e Power BI para organizar e acompanhar informações exploro diariamente as ferramentas Power Platform para desenvolver soluções voltadas à operação, tanto na produção quanto no corporativo.',
-    placeholder: 'Foto a adicionar',
-    period: 'Período',
+    project: 'Em um dos meus projetos de estágio, estou trabalhando com a proposta de um terminal industrial para consulta digital de Fichas de Segurança em campo. Tenho considerado como o acesso à documentação pode se integrar à rotina dos operadores, levando em conta a localização do equipamento e a experiência do usuário.',
+    perspective: 'Essa experiência tem me permitido aproximar a engenharia de processos das ferramentas digitais. Uso Excel, SharePoint Lists, Dataverse e Power BI para organizar e acompanhar informações. Exploro diariamente as ferramentas da Power Platform para desenvolver soluções voltadas à operação, tanto na produção quanto no corporativo.',
+    read: 'Ler sobre o estágio',
+    collapse: 'Mostrar menos',
     illustration: 'Imagem alterada por IA'
   },
   en: {
     project: 'In one of my internship projects, I am working on a proposal for an industrial terminal that would provide digital access to safety sheets in the field. I have been considering how access to documentation can fit into operators’ routines, taking into account equipment placement and user experience.',
-    perspective: 'This experience has allowed me to bring process engineering closer to digital tools. I use Excel, Sharepoint Lists, Dataverse and Power BI to organize and track information, and I explore Power Platform tools daily to develop solutions for both production and corporate operations.',
-    placeholder: 'Photo to be added',
-    period: 'Period',
+    perspective: 'This experience has allowed me to bring process engineering closer to digital tools. I use Excel, SharePoint Lists, Dataverse and Power BI to organize and track information, and I explore Power Platform tools daily to develop solutions for both production and corporate operations.',
+    read: 'Read about my internship',
+    collapse: 'Show less',
     illustration: 'AI-altered illustration'
   },
   es: {
     project: 'En uno de mis proyectos de prácticas, estoy trabajando en la propuesta de un terminal industrial para consultar fichas de seguridad en formato digital en el campo. He considerado cómo integrar el acceso a la documentación en la rutina de los operadores, teniendo en cuenta la ubicación del equipo y la experiencia del usuario.',
-    perspective: 'Esta experiencia me ha permitido acercar la ingeniería de procesos a las herramientas digitales. Utilizo Excel, Sharepoint Lists, Dataverse y Power BI para organizar y dar seguimiento a la información, y exploro a diario las herramientas de Power Platform para desarrollar soluciones orientadas tanto a la producción como al ámbito corporativo.',
-    placeholder: 'Foto pendiente',
-    period: 'Período',
+    perspective: 'Esta experiencia me ha permitido acercar la ingeniería de procesos a las herramientas digitales. Utilizo Excel, SharePoint Lists, Dataverse y Power BI para organizar y dar seguimiento a la información, y exploro a diario las herramientas de Power Platform para desarrollar soluciones orientadas tanto a la producción como al ámbito corporativo.',
+    read: 'Leer sobre mis prácticas',
+    collapse: 'Mostrar menos',
     illustration: 'Imagen generada por IA'
   }
 };
@@ -43,5 +43,4 @@ export class BasfExperienceComponent {
   readonly galleryPhotos = computed(() => this.photos().slice(1));
   get copy() { return details[this.language.language()]; }
   get controls() { return galleryControls[this.language.language()]; }
-  get endDate() { return { pt: 'hoje', en: 'present', es: 'hoy' }[this.language.language()]; }
 }

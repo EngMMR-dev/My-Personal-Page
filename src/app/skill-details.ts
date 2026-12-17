@@ -15,7 +15,7 @@ export const overviewContent = {
     educationHeading: 'Formação e idiomas',
     title: 'Habilidades e softwares',
     subtitle: 'Aqui conto como aprendi a usar essas ferramentas e como elas passaram a fazer parte da minha trajetória.',
-    back: 'Voltar aos conhecimentos',
+    back: 'Voltar às competências',
     codeTitle: 'Modelagem de diagramas de fases em Python',
     codeNote: 'Trecho do meu projeto de modelagem de diagramas de fases de misturas. O programa lê dados em YAML, calcula o equilíbrio e gera gráficos com NumPy, SciPy e Matplotlib.',
     fullCodeLabel: 'Ver código completo'

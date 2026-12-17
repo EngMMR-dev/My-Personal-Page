@@ -17,7 +17,7 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   readonly navigation = inject(NavigationService);
   @ViewChild('languageDialog') private languageDialog!: ElementRef<HTMLDialogElement>;
   readonly languages = this.locale.options;
-  readonly sections = ['sobre', 'experiencia', 'projetos', 'conhecimentos', 'contato'];
+  readonly sections = ['sobre', 'experiencia', 'conhecimentos', 'projetos', 'contato'];
   get language() { return this.locale.language(); }
   get copy() { return this.locale.copy; }
 

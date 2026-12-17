@@ -6,11 +6,13 @@
     </header>
     <div class="research-text">
       <p class="body-text">{{ item().description }}</p>
-      <section class="research-lessons">
-        <h4>{{ copy.heading }}</h4>
-        <p class="body-text">{{ copy.lessons }}</p>
-        <p class="body-text">{{ copy.communication }}</p>
-      </section>
+      <details class="experience-details">
+        <summary>{{ copy.heading }}</summary>
+        <div class="experience-copy">
+          <p class="body-text">{{ copy.lessons }}</p>
+          <p class="body-text">{{ copy.communication }}</p>
+        </div>
+      </details>
     </div>
     <div class="research-media">
       <app-photo-gallery [photos]="photos()" [portrait]="true" [closeLabel]="controls.close"

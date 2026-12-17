@@ -9,7 +9,7 @@ interface Period {
 
 const periods: Record<string, Period[]> = {
   basf: [{ start: '2025-04', ongoing: true }],
-  research: [{ start: '2022', end: '2023' }],
+  research: [{ start: '2022', end: '2025' }],
   drones: [{ start: '2021', end: '2025' }],
   oxiteno: [{ start: '2021-01', end: '2021-06' }]
 };

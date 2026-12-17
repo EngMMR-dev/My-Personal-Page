@@ -17,7 +17,7 @@ Também é possível abrir `preview.html` diretamente no navegador. Essa prévia
 
 ## Navegação
 
-A página inicial reúne perfil, experiência, projetos, competências e formação. O botão de competências abre a página detalhada de habilidades e softwares.
+A página inicial reúne perfil, experiência, competências, formação, projetos e contato. O botão de competências abre a página detalhada de habilidades e softwares.
 
 - Início: `#/`
 - Habilidades e softwares: `#/habilidades`

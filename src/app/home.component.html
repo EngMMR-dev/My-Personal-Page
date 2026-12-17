@@ -16,13 +16,18 @@
   </section>
   <section id="sobre" class="section">
     <div class="wrap about-grid">
-      <div><h2>{{ copy.aboutTitle }}</h2></div>
-      <p class="about-text">{{ copy.about }}</p>
+      <h2>{{ copy.aboutTitle }}</h2>
+      <app-turntable aria-hidden="true"></app-turntable>
+      <div class="about-text">
+        @for (paragraph of copy.about; track $index) {
+          <p [innerHTML]="paragraph"></p>
+        }
+      </div>
     </div>
   </section>
-  <section id="experiencia" class="section alternate">
+  <section id="experiencia" class="section experience-section">
     <div class="wrap">
-      <h2>{{ copy.expTitle }}</h2>
+      <app-experience-backdrop><h2>{{ copy.expTitle }}</h2></app-experience-backdrop>
       <div class="experience-list">
         <ng-container *ngFor="let item of copy.experience; let i = index">
           @switch (item.id) {
@@ -38,9 +43,10 @@
             @case ('oxiteno') {
               <article class="oxiteno-experience">
                 <div class="oxiteno-text">
+                  <p class="small-label">{{ item.label }}</p>
                   <h3>{{ item.title }}</h3>
                   <p class="body-text">{{ item.description }}</p>
-                    <app-chemical-plant-graphic></app-chemical-plant-graphic>
+                  <app-chemical-plant-graphic></app-chemical-plant-graphic>
                 </div>
                 <app-photo-gallery [photos]="photos()[i]" [portrait]="true" [showCaptions]="false"
                   [closeLabel]="galleryLabels.close" [previousLabel]="galleryLabels.previous"
@@ -61,18 +67,7 @@
       </div>
     </div>
   </section>
-  <section id="projetos" class="section">
-    <div class="wrap">
-      <h2>{{ copy.projectTitle }}</h2>
-      <div class="project-grid">
-        <article class="project-card" *ngFor="let item of copy.projects">
-          <p class="small-label">{{ item.label }}</p><h3>{{ item.title }}</h3>
-          <p class="body-text">{{ item.description }}</p>
-        </article>
-      </div>
-    </div>
-  </section>
-  <section id="conhecimentos" class="section alternate">
+  <section id="conhecimentos" class="section">
     <div class="wrap">
       <h2>{{ overview.heading }}</h2>
       <p class="body-text overview-intro">{{ overview.intro }}</p>
@@ -90,11 +85,26 @@
       </div>
     </div>
   </section>
+  <section id="projetos" class="section alternate">
+    <div class="wrap">
+      <h2>{{ copy.projectTitle }}</h2>
+      <div class="project-grid">
+        <article class="project-card" *ngFor="let item of copy.projects">
+          <p class="small-label">{{ item.label }}</p><h3>{{ item.title }}</h3>
+          <p class="body-text">{{ item.description }}</p>
+        </article>
+      </div>
+    </div>
+  </section>
   <section id="contato" class="section">
     <div class="wrap contact-box">
-      <div><h2>{{ copy.contactTitle }}</h2><p class="body-text">{{ copy.contactText }}</p></div>
+      <div>
+        <h2>{{ copy.contactTitle }}</h2>
+        <p class="body-text">{{ copy.contactText }}</p>
+        <p class="contact-email">{{ email }}</p>
+      </div>
       <div class="contact-links">
-        <a class="button primary" href="mailto:matheus290602@gmail.com">E-mail ↗</a>
+        <a class="button primary" [href]="'mailto:' + email">E-mail ↗</a>
         <a class="button secondary" href="https://www.linkedin.com/in/matheusmramos/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </div>
     </div>
@@ -102,8 +112,8 @@
 </main>
 <section class="print-resume">
   <h1>Matheus Marcondes Ramos</h1><p>{{ copy.role }}</p>
-  <p>{{ copy.location }} · matheus290602@gmail.com</p><p>linkedin.com/in/matheusmramos</p>
-  <h2>{{ copy.aboutTitle }}</h2><p>{{ copy.about }}</p>
+  <p>{{ copy.location }} · {{ email }}</p><p>linkedin.com/in/matheusmramos</p>
+  <h2>{{ copy.aboutTitle }}</h2><p>{{ copy.resumeAbout }}</p>
   <h2>{{ copy.expTitle }}</h2>
   <article *ngFor="let item of copy.experience">
     <h3>{{ item.title }}</h3><p>{{ item.description }}</p>

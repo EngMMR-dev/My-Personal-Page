@@ -8,16 +8,19 @@ import { PhotoGalleryComponent } from './photo-gallery.component';
 import { BasfExperienceComponent } from './basf-experience.component';
 import { ResearchExperienceComponent } from './research-experience.component';
 import { SkyExperienceComponent } from './sky-experience.component';
+import { ExperienceBackdropComponent } from './experience-backdrop.component';
 import { ExperiencePeriodComponent } from './experience-period.component';
+import { TurntableComponent } from './turntable.component';
 import { ChemicalPlantGraphicComponent } from './chemical-plant-graphic.component';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, PhotoGalleryComponent, BasfExperienceComponent, ResearchExperienceComponent, SkyExperienceComponent, ExperiencePeriodComponent, ChemicalPlantGraphicComponent],
+  imports: [CommonModule, PhotoGalleryComponent, BasfExperienceComponent, ResearchExperienceComponent, SkyExperienceComponent, ExperiencePeriodComponent, ExperienceBackdropComponent, ChemicalPlantGraphicComponent, TurntableComponent],
   templateUrl: './home.component.html'
 })
 export class HomeComponent {
+  readonly email = 'eng.matheus.mr@gmail.com';
   readonly navigation = inject(NavigationService);
   private readonly language = inject(LanguageService);
   private readonly document = inject(DOCUMENT);

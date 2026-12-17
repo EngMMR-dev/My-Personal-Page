@@ -4,18 +4,25 @@
     <figcaption>{{ copy.illustration }}</figcaption>
   </figure>
   <div class="basf-content">
-    <header>
-      <p class="small-label">{{ item().label }}</p>
-      <h3>{{ item().title }}</h3>
-    </header>
-    <div class="basf-text">
-      <p class="body-text">{{ item().description }}</p>
-      <p class="body-text">{{ copy.perspective }}</p>
-      <p class="body-text">{{ copy.project }}</p>
+    <div>
+      <header>
+        <p class="small-label">{{ item().label }}</p>
+        <h3>{{ item().title }}</h3>
+      </header>
+      <app-experience-period experienceId="basf"></app-experience-period>
+      <details class="experience-details">
+        <summary>
+          <span class="when-closed">{{ copy.read }}</span>
+          <span class="when-open">{{ copy.collapse }}</span>
+        </summary>
+        <div class="experience-copy">
+          <p class="body-text">{{ item().description }}</p>
+          <p class="body-text">{{ copy.perspective }}</p>
+          <p class="body-text">{{ copy.project }}</p>
+        </div>
+      </details>
     </div>
-    <app-photo-gallery [photos]="galleryPhotos()" [square]="true" [showPlaceholders]="true"
-      [placeholderLabel]="copy.placeholder" [closeLabel]="controls.close"
+    <app-photo-gallery [photos]="galleryPhotos()" [square]="true" [closeLabel]="controls.close"
       [previousLabel]="controls.previous" [nextLabel]="controls.next"></app-photo-gallery>
-    <app-experience-period experienceId="basf"></app-experience-period>
   </div>
 </article>

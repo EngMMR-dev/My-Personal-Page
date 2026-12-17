@@ -1,0 +1,106 @@
+<svg class="process-field" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+  <defs>
+    <g id="flow-valve">
+      <path d="M-11-7 11 7V-7L-11 7Z"/>
+    </g>
+    <g id="flow-pump">
+      <circle r="20"/>
+      <path d="M-9-18 16 0-9 18M-12 16l-7 11h38l-7-11"/>
+    </g>
+    <g id="flow-exchanger">
+      <circle r="27"/>
+      <path d="M-27 0h8l8-12 11 24 11-24 8 12h8M0-27v-16M0 27v16"/>
+    </g>
+    <g id="flow-sensor">
+      <circle r="15"/>
+      <path d="M-15 0h30"/>
+    </g>
+    <g id="flow-arrow" fill="currentColor" stroke="none">
+      <path d="M-6-4 5 0-6 4Z"/>
+    </g>
+    <pattern id="process-network" patternUnits="userSpaceOnUse" x="50%" width="768" height="1120">
+      <!-- Stirred vessel and recirculation loop -->
+      <path d="M132 0v56H0M132 56v84M0 272h84M180 224h108V80h122v152h80M132 340v60h76M248 400h88v120H180v78"/>
+      <path d="M84 174a48 34 0 0 1 96 0v132a48 34 0 0 1-96 0ZM84 174h96M84 306h96M96 340v14M168 340v14"/>
+      <path d="M116 117h32v23h-32zM132 140v138M104 266l28 12 28-12v24l-28-12-28 12Z"/>
+      <path d="M84 224q12-6 24 0t24 0 24 0 24 0V306H84Z" fill="currentColor" stroke="none" opacity=".35"/>
+      <use href="#flow-valve" x="60" y="56"/>
+      <use href="#flow-valve" transform="translate(132 376) rotate(90)"/>
+      <use href="#flow-pump" x="228" y="400"/>
+      <use href="#flow-sensor" x="44" y="194"/>
+      <use href="#flow-sensor" x="228" y="340"/>
+      <path d="M59 194h25M44 179V96h16V64M180 292h48v33M228 355v12H149v9h-10" stroke-dasharray="5 5"/>
+      <use href="#flow-arrow" x="73" y="272"/>
+      <use href="#flow-arrow" x="314" y="400"/>
+      <use href="#flow-arrow" transform="translate(288 160) rotate(-90)"/>
+      <!-- Exchanger, bypass and pump -->
+      <path d="M0 520h94M148 520h32M121 477v-34H42v-69H0M121 563v81h-75v156h74M160 800h172v-88h92v160h-64v120h-98M222 992h-90v128"/>
+      <use href="#flow-exchanger" x="121" y="520"/>
+      <use href="#flow-valve" x="62" y="520"/>
+      <use href="#flow-valve" x="88" y="644"/>
+      <use href="#flow-pump" x="140" y="800"/>
+      <use href="#flow-pump" x="242" y="992"/>
+      <path d="M46 800v100h184V800M140 892v-14h-20a10 10 0 0 1 20 0M0 723H46M0 892h46M0 992h32v64M132 1056H0M284 992v64h172v64"/>
+      <use href="#flow-valve" x="140" y="900"/>
+      <use href="#flow-sensor" x="204" y="724"/>
+      <use href="#flow-sensor" x="56" y="978"/>
+      <path d="M204 739v61M204 709v-56h-24v-55M56 993v63M56 963v-85h64" stroke-dasharray="5 5"/>
+      <use href="#flow-arrow" transform="translate(46 746) rotate(90)"/>
+      <use href="#flow-arrow" x="270" y="800"/>
+      <use href="#flow-arrow" transform="translate(132 1094) rotate(90)"/>
+      <!-- Vertical column with overhead condenser and reboiler -->
+      <path d="M456 0v80h96v102h63M669 182h54v90h45M768 56H642v83M642 225v47h-52v102h178M552 182v50h-22"/>
+      <use href="#flow-exchanger" x="642" y="182"/>
+      <use href="#flow-valve" x="702" y="56"/>
+      <use href="#flow-valve" transform="translate(723 228) rotate(90)"/>
+      <use href="#flow-pump" x="510" y="232"/>
+      <path d="M638 374v59M604 467a34 34 0 0 1 68 0v222a34 34 0 0 1-68 0ZM604 467h68M604 689h68M638 723v77h-61M537 800h-51v180h60v76h222"/>
+      <path d="M604 498h56v10M672 532h-56v10M604 566h56v10M672 600h-56v10M604 634h56v10M672 668h-56v10" opacity=".75"/>
+      <path d="M604 566H438v-96h-46V344h110M542 344h48M672 520h96M672 634h52v62M724 750v50h-86M768 800h-44M681 723h-8M767 723h1"/>
+      <use href="#flow-exchanger" transform="translate(724 723) rotate(90)"/>
+      <use href="#flow-pump" x="522" y="344"/>
+      <use href="#flow-pump" x="557" y="800"/>
+      <use href="#flow-valve" x="512" y="566"/>
+      <use href="#flow-valve" x="704" y="520"/>
+      <use href="#flow-sensor" x="548" y="484"/>
+      <use href="#flow-sensor" x="718" y="446"/>
+      <path d="M563 484h41M548 499v24h-36v36M703 446h-65M718 461v34h-14v18" stroke-dasharray="5 5"/>
+      <use href="#flow-arrow" x="584" y="566"/>
+      <use href="#flow-arrow" transform="translate(638 759) rotate(90)"/>
+      <use href="#flow-arrow" transform="translate(724 664) rotate(90)"/>
+      <path d="M546 980h92v-88h130M638 980v76M768 992H638"/>
+      <use href="#flow-valve" x="691" y="892"/>
+      <use href="#flow-sensor" x="592" y="922"/>
+      <path d="M592 937v43M592 907v-48h99v26" stroke-dasharray="5 5"/>
+      <g fill="currentColor">
+        <circle cx="132" cy="56" r="3"/><circle cx="46" cy="800" r="3"/>
+        <circle cx="230" cy="800" r="3"/><circle cx="132" cy="1056" r="3"/>
+        <circle cx="638" cy="374" r="3"/><circle cx="638" cy="800" r="3"/>
+        <circle cx="638" cy="980" r="3"/><circle cx="638" cy="1056" r="3"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#process-network)" stroke="none"/>
+</svg>
+<div class="experience-title">
+  <ng-content/>
+  <svg aria-hidden="true" focusable="false" viewBox="0 0 840 80" preserveAspectRatio="xMaxYMid slice" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M0 40h382v-24h94v24h95m40 0h105m54 0h64M266 40v24h150V40h60" opacity=".6"/>
+    <g class="flow-pulse">
+      <path d="M0 40h382v-24h94v24h95"/>
+      <path d="M611 40h105" style="--offset: 659"/>
+      <path d="M770 40h64" style="--offset: 818"/>
+    </g>
+    <use href="#flow-valve" x="178" y="40"/>
+    <use href="#flow-valve" x="338" y="64"/>
+    <use href="#flow-pump" x="591" y="40"/>
+    <use href="#flow-valve" x="664" y="40"/>
+    <circle cx="743" cy="40" r="27"/>
+    <path d="M716 40h8l8-12 11 24 11-24 8 12h8M743 13V2M743 67v11"/>
+    <use href="#flow-arrow" x="531" y="40"/>
+    <use href="#flow-arrow" x="808" y="40"/>
+    <g fill="currentColor">
+      <circle cx="266" cy="40" r="3"/><circle cx="476" cy="40" r="3"/><circle cx="835" cy="40" r="3.5"/>
+    </g>
+  </svg>
+</div>
